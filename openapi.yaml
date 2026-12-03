@@ -1,0 +1,617 @@
+openapi: 3.1.0
+info:
+  title: Portal-admin BFF API
+  version: 1.0.0
+  description: Portal-admin BFF — API mellan rimfrost-portal-admin-fe och rimfrost-portal-admin-bff
+
+paths:
+  /admin/handlaggare:
+    get:
+      tags: [PortalAdminBffController]
+      operationId: getHandlaggare
+      summary: Hämta handläggare som uppgifter kan flyttas till
+      description: Returnerar idag en hårdkodad lista med testhandläggare.
+      responses:
+        "200":
+          description: Handläggare hämtade OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HandlaggareResponse"
+
+  /admin/tasks:
+    get:
+      tags: [PortalAdminBffController]
+      operationId: getAllTasks
+      summary: Hämta alla operativa uppgifter från OUL
+      responses:
+        "200":
+          description: Uppgifter hämtade OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UppgiftPage"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          description: OUL går inte att nå
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/tasks/{uppgiftId}:
+    patch:
+      tags: [PortalAdminBffController]
+      operationId: updateUppgift
+      summary: Flytta uppgiften till en annan handläggare
+      parameters:
+        - $ref: "#/components/parameters/UppgiftId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUppgiftRequest"
+      responses:
+        "200":
+          description: Uppgiften uppdaterad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperativUppgift"
+        "403":
+          description: Uppgiften är SID-märkt och handläggaren saknar SID-behörighet
+        "404":
+          description: Uppgiften hittades inte
+        "500":
+          description: Internt serverfel
+
+  /admin/tasks/{uppgiftId}/unassign:
+    post:
+      tags: [PortalAdminBffController]
+      operationId: unassignUppgift
+      summary: Lägg tillbaka uppgiften i kön
+      parameters:
+        - $ref: "#/components/parameters/UppgiftId"
+      responses:
+        "200":
+          description: Uppgiften lagd tillbaka i kön
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperativUppgift"
+        "404":
+          description: Uppgiften hittades inte
+        "500":
+          description: Internt serverfel
+
+  /admin/sorteringsordning:
+    get:
+      tags: [PortalAdminBffController]
+      operationId: getSorteringsordningar
+      summary: Hämta alla sorteringsordningar
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: Maximalt antal sorteringsordningar att returnera
+          schema:
+            type: integer
+            minimum: 1
+            default: 100
+        - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: Sorteringsordningar hämtade OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SorteringsordningPage"
+        "500":
+          description: Internt serverfel
+    post:
+      tags: [PortalAdminBffController]
+      operationId: createSorteringsordning
+      summary: Skapa sorteringsordning
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SorteringsordningSpec"
+      responses:
+        "201":
+          description: Sorteringsordningen skapades
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sorteringsordning"
+        "400":
+          description: Ogiltigt anrop
+        "500":
+          description: Internt serverfel
+
+  /admin/sorteringsordning/aktiv:
+    get:
+      tags: [PortalAdminBffController]
+      operationId: getAktivSorteringsordning
+      summary: Hämta aktiv sorteringsordning
+      responses:
+        "200":
+          description: Aktiv sorteringsordning hämtad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sorteringsordning"
+        "404":
+          description: Ingen sorteringsordning finns, systemet har inte konfigurerats ännu
+        "500":
+          description: Internt serverfel
+
+  /admin/sorteringsordning/preview:
+    post:
+      tags: [PortalAdminBffController]
+      operationId: previewSorteringsordning
+      summary: Förhandsgranska hur uppgifterna sorteras med en sorteringsordning
+      parameters:
+        - name: limit
+          in: query
+          required: true
+          description: Maximalt antal uppgifter att returnera
+          schema:
+            type: integer
+            minimum: 1
+        - $ref: "#/components/parameters/Offset"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SorteringsordningSpec"
+      responses:
+        "200":
+          description: Förhandsgranskning hämtad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UppgiftPage"
+        "400":
+          description: Ogiltigt anrop
+        "500":
+          description: Internt serverfel
+
+  /admin/sorteringsordning/{id}:
+    get:
+      tags: [PortalAdminBffController]
+      operationId: getSorteringsordning
+      summary: Hämta sorteringsordning
+      parameters:
+        - $ref: "#/components/parameters/SorteringsordningId"
+      responses:
+        "200":
+          description: Sorteringsordning hämtad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sorteringsordning"
+        "404":
+          description: Sorteringsordningen hittades inte
+        "500":
+          description: Internt serverfel
+    put:
+      tags: [PortalAdminBffController]
+      operationId: updateSorteringsordning
+      summary: Uppdatera sorteringsordning
+      parameters:
+        - $ref: "#/components/parameters/SorteringsordningId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SorteringsordningSpec"
+      responses:
+        "200":
+          description: Sorteringsordningen uppdaterades
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sorteringsordning"
+        "400":
+          description: Ogiltigt anrop
+        "404":
+          description: Sorteringsordningen hittades inte
+        "500":
+          description: Internt serverfel
+    delete:
+      tags: [PortalAdminBffController]
+      operationId: deleteSorteringsordning
+      summary: Ta bort sorteringsordning
+      parameters:
+        - $ref: "#/components/parameters/SorteringsordningId"
+      responses:
+        "204":
+          description: Sorteringsordningen togs bort
+        "404":
+          description: Sorteringsordningen hittades inte
+        "409":
+          description: Sorteringsordningen är aktiv och kan inte tas bort
+        "500":
+          description: Internt serverfel
+
+  /admin/sorteringsordning/{id}/aktiv:
+    put:
+      tags: [PortalAdminBffController]
+      operationId: setAktivSorteringsordning
+      summary: Ange aktiv sorteringsordning
+      parameters:
+        - $ref: "#/components/parameters/SorteringsordningId"
+      responses:
+        "204":
+          description: Aktiv sorteringsordning uppdaterad
+        "404":
+          description: Sorteringsordningen hittades inte
+        "500":
+          description: Internt serverfel
+
+components:
+  parameters:
+    UppgiftId:
+      name: uppgiftId
+      in: path
+      required: true
+      description: ID för den operativa uppgiften
+      schema:
+        type: string
+        format: uuid
+    SorteringsordningId:
+      name: id
+      in: path
+      required: true
+      description: ID för sorteringsordningen
+      schema:
+        type: string
+        format: uuid
+    Offset:
+      name: offset
+      in: query
+      required: false
+      description: Antal poster att hoppa över innan resultatet returneras
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+
+  responses:
+    Error:
+      description: Fel från OUL, skickat vidare med samma statuskod
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    HandlaggarId:
+      type: object
+      properties:
+        typId:
+          type: string
+        varde:
+          type: string
+      required:
+        - typId
+        - varde
+
+    Handlaggare:
+      type: object
+      properties:
+        handlaggarId:
+          $ref: "#/components/schemas/HandlaggarId"
+        fornamn:
+          type: string
+        efternamn:
+          type: string
+      required:
+        - handlaggarId
+        - fornamn
+        - efternamn
+
+    HandlaggareResponse:
+      type: object
+      properties:
+        handlaggare:
+          type: array
+          items:
+            $ref: "#/components/schemas/Handlaggare"
+      required:
+        - handlaggare
+
+    OperativUppgift:
+      type: object
+      properties:
+        uppgiftId:
+          type: string
+          format: uuid
+        handlaggningId:
+          type: string
+          format: uuid
+        skapad:
+          type: string
+        status:
+          type: string
+        handlaggarId:
+          description: Saknas när uppgiften inte är tilldelad
+          oneOf:
+            - $ref: "#/components/schemas/HandlaggarId"
+            - type: "null"
+        planeradTill:
+          type: string
+          description: Tom sträng när uppgiften saknar planerat datum
+        utford:
+          type: string
+          description: Tom sträng när uppgiften inte är utförd
+        individer:
+          type: array
+          items:
+            $ref: "#/components/schemas/HandlaggarId"
+        regel:
+          type: string
+        beskrivning:
+          type: string
+        verksamhetslogik:
+          type: string
+        roll:
+          type: string
+        url:
+          type: string
+      required:
+        - uppgiftId
+        - handlaggningId
+        - skapad
+        - status
+        - planeradTill
+        - utford
+        - individer
+        - regel
+        - beskrivning
+        - verksamhetslogik
+        - roll
+        - url
+
+    UppgiftPage:
+      type: object
+      properties:
+        total:
+          type: integer
+          minimum: 0
+          description: Totalt antal uppgifter som matchar förfrågan
+        operativaUppgifter:
+          type: array
+          items:
+            $ref: "#/components/schemas/OperativUppgift"
+      required:
+        - total
+        - operativaUppgifter
+
+    UpdateUppgiftRequest:
+      type: object
+      properties:
+        handlaggarId:
+          description: Handläggaren som uppgiften ska flyttas till
+          oneOf:
+            - $ref: "#/components/schemas/HandlaggarId"
+            - type: "null"
+
+    SorteringsordningPage:
+      type: object
+      properties:
+        total:
+          type: integer
+          minimum: 0
+          description: Totalt antal sorteringsordningar
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Sorteringsordning"
+      required:
+        - total
+        - items
+
+    SorteringsordningSpec:
+      type: object
+      properties:
+        namn:
+          type: string
+          minLength: 1
+        entries:
+          type: array
+          description: Ordnad lista av sorteringsregler, den första har högst prioritet
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/SorteringsordningEntry"
+      required:
+        - namn
+        - entries
+
+    Sorteringsordning:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        skapad:
+          type: string
+          format: date-time
+        namn:
+          type: string
+          minLength: 1
+        entries:
+          type: array
+          description: Ordnad lista av sorteringsregler, den första har högst prioritet
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/SorteringsordningEntry"
+      required:
+        - id
+        - skapad
+        - namn
+        - entries
+
+    SorteringsordningEntry:
+      type: object
+      description: >-
+        En post i sorteringsordningen. Utan constraints matchar posten alla uppgifter
+        som inte placerats av en tidigare post.
+      properties:
+        constraints:
+          type: array
+          description: Villkor som alla måste uppfyllas
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/Constraint"
+        sortBy:
+          $ref: "#/components/schemas/SortBy"
+
+    SorteringsordningField:
+      type: string
+      description: Fält som kan användas i sortBy
+      enum:
+        - uppgift_id
+        - skapad
+        - planerad_till
+        - status
+        - regel
+        - roll
+        - verksamhetslogik
+        - beskrivning
+
+    SorteringsordningFieldEq:
+      type: string
+      description: Fält som stödjer eq (exakt matchning)
+      enum:
+        - uppgift_id
+        - status
+        - regel
+        - roll
+        - verksamhetslogik
+        - beskrivning
+
+    SorteringsordningFieldString:
+      type: string
+      description: Strängfält som stödjer contains
+      enum:
+        - status
+        - regel
+        - roll
+        - verksamhetslogik
+        - beskrivning
+
+    SorteringsordningFieldDate:
+      type: string
+      description: Datumfält som stödjer between och offset_to_now
+      enum:
+        - skapad
+        - planerad_till
+
+    Constraint:
+      oneOf:
+        - $ref: "#/components/schemas/ConstraintEq"
+        - $ref: "#/components/schemas/ConstraintContains"
+        - $ref: "#/components/schemas/ConstraintBetween"
+        - $ref: "#/components/schemas/ConstraintOffsetToNow"
+      discriminator:
+        propertyName: operator
+        mapping:
+          eq: "#/components/schemas/ConstraintEq"
+          contains: "#/components/schemas/ConstraintContains"
+          between: "#/components/schemas/ConstraintBetween"
+          offset_to_now: "#/components/schemas/ConstraintOffsetToNow"
+
+    ConstraintEq:
+      type: object
+      properties:
+        field:
+          $ref: "#/components/schemas/SorteringsordningFieldEq"
+        operator:
+          type: string
+          enum: [eq]
+        value:
+          type: string
+          description: Exakt matchningsvärde
+      required:
+        - field
+        - operator
+        - value
+
+    ConstraintContains:
+      type: object
+      properties:
+        field:
+          $ref: "#/components/schemas/SorteringsordningFieldString"
+        operator:
+          type: string
+          enum: [contains]
+        value:
+          type: string
+          description: Delvärde som fältet ska innehålla
+      required:
+        - field
+        - operator
+        - value
+
+    ConstraintBetween:
+      type: object
+      properties:
+        field:
+          $ref: "#/components/schemas/SorteringsordningFieldDate"
+        operator:
+          type: string
+          enum: [between]
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+      required:
+        - field
+        - operator
+        - from
+        - to
+
+    ConstraintOffsetToNow:
+      type: object
+      properties:
+        field:
+          $ref: "#/components/schemas/SorteringsordningFieldDate"
+        operator:
+          type: string
+          enum: [offset_to_now]
+        offset:
+          type: string
+          description: Negativ varaktighet från nu, t.ex. -7d
+      required:
+        - field
+        - operator
+        - offset
+
+    SortBy:
+      type: object
+      properties:
+        field:
+          $ref: "#/components/schemas/SorteringsordningField"
+        direction:
+          type: string
+          enum: [asc, desc]
+      required:
+        - field
+        - direction
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

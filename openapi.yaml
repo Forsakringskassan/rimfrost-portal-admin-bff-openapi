@@ -10,7 +10,7 @@ paths:
       tags: [PortalAdminBffController]
       operationId: getHandlaggare
       summary: Hämta handläggare som uppgifter kan flyttas till
-      description: Returnerar idag en hårdkodad lista med testhandläggare.
+      description: Returnerar en lista med handläggare.
       responses:
         "200":
           description: Handläggare hämtade OK
@@ -338,6 +338,7 @@ components:
           format: uuid
         skapad:
           type: string
+          format: date
         status:
           type: string
         handlaggarId:
@@ -346,11 +347,11 @@ components:
             - $ref: "#/components/schemas/HandlaggarId"
             - type: "null"
         planeradTill:
-          type: string
-          description: Tom sträng när uppgiften saknar planerat datum
+          type: [string, "null"]
+          format: date
         utford:
-          type: string
-          description: Tom sträng när uppgiften inte är utförd
+          type: [string, "null"]
+          format: date
         individer:
           type: array
           items:
@@ -370,8 +371,6 @@ components:
         - handlaggningId
         - skapad
         - status
-        - planeradTill
-        - utford
         - individer
         - regel
         - beskrivning
@@ -398,7 +397,9 @@ components:
       type: object
       properties:
         handlaggarId:
-          description: Handläggaren som uppgiften ska flyttas till
+          description: >-
+            Handläggaren som uppgiften ska flyttas till.
+            Null eller utelämnat tar bort tilldelningen.
           oneOf:
             - $ref: "#/components/schemas/HandlaggarId"
             - type: "null"

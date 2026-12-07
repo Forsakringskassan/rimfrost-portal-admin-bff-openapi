@@ -1,0 +1,25 @@
+# rimfrost-portal-admin-bff-openapi changelog
+
+Changelog of rimfrost-portal-admin-bff-openapi.
+
+## 0.1.0 (2026-12-07)
+
+### Features
+
+-  openapi-spec för portal-admin BFF (FKPOC-1492) ([4c406](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/4c4066c2c1da5ba) julolsso)  
+
+### Bug Fixes
+
+-  följ OUL:s datumformat och förtydliga handlaggarId (FKPOC-1492) ([2e8d1](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/2e8d1d7c00a80d8) julolsso)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([67c1b](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/67c1bb18c93aa72) renovate[bot])  
+### Other changes
+
+**Initial commit**
+
+
+[7907b](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/7907b9d7f4418d2) Julia Olsson Ductus *2026-12-03 12:32:54*
+
+

@@ -1,3 +1,9 @@
+## 0.2.0 (2026-12-09)
+
+### Features
+
+-  Enable useOneOfInterfaces setting ([501ff](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/501ff56223c0ccf) Lars Persson)  
+
 # rimfrost-portal-admin-bff-openapi changelog
 
 Changelog of rimfrost-portal-admin-bff-openapi.

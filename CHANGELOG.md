@@ -1,3 +1,9 @@
+## 0.2.1 (2026-12-09)
+
+### Bug Fixes
+
+-  Disable generation of root resources ([f1434](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/f14348848b93092) Lars Persson)  
+
 ## 0.2.0 (2026-12-09)
 
 ### Features

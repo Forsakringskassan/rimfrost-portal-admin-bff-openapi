@@ -40,6 +40,8 @@ project("rimfrost-portal-admin-bff-openapi-jaxrs-spec",{
 		additionalProperties.insert("openApiNullable", "false")
 		additionalProperties.insert("additionalModelTypeAnnotations", "@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)")
         additionalProperties.insert("useOneOfInterfaces", "true")
+        // Disable generation of RestApplication that otherwise gets picked up by Quarkus indexing
+        additionalProperties.insert("generateRootResources", "false")
 	}
 
 	dependencies {

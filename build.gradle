@@ -14,6 +14,7 @@ buildscript {
 
   dependencies {
     classpath "se.fk.gradle:gradle-conventions:1.18.3"
+    classpath "org.openapitools:openapi-generator-gradle-plugin:7.26.0" // TODO: Remove once gradle-conventions ship with a generator of equal or higher version
   }
 }
 
@@ -38,6 +39,7 @@ project("rimfrost-portal-admin-bff-openapi-jaxrs-spec",{
 		// insert keeps the plugin's default options, put would replace them all
 		additionalProperties.insert("openApiNullable", "false")
 		additionalProperties.insert("additionalModelTypeAnnotations", "@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)")
+        additionalProperties.insert("useOneOfInterfaces", "true")
 	}
 
 	dependencies {

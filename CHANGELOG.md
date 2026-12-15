@@ -1,3 +1,13 @@
+## 0.3.0 (2026-12-15)
+
+### Features
+
+-  lägg npm-paketet på GitHub Releasen efter Java-delen så att FE:n kan bero på en färdig artefakt (FKPOC-1583) ([e67fd](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/e67fd5314046a2e) julolsso)  
+
+### Bug Fixes
+
+-  **deps**  update dependency org.openapitools:openapi-generator-gradle-plugin to v7.28.0 ([b1ce6](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/b1ce6f51b66db21) renovate[bot])  
+
 ## 0.2.1 (2026-12-09)
 
 ### Bug Fixes

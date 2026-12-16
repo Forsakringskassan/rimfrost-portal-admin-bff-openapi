@@ -1,3 +1,9 @@
+## 0.3.1 (2026-12-16)
+
+### Bug Fixes
+
+-  generera npm-paketets TypeScript-klient med Gradle i stället för FK:s äldre generator (FKPOC-1583) ([bbb78](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/bbb78ae22e1b3ee) julolsso)  
+
 ## 0.3.0 (2026-12-15)
 
 ### Features

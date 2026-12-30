@@ -1,3 +1,15 @@
+## 0.3.2 (2026-12-30)
+
+### Bug Fixes
+
+-  **deps**  update jackson monorepo ([2b9d0](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/2b9d02f2c7b5603) renovate[bot])  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c ([fc282](https://github.com/Forsakringskassan/rimfrost-portal-admin-bff-openapi/commit/fc2829dd8a683d3) renovate[bot])  
+### Other changes
+
+
 ## 0.3.1 (2026-12-16)
 
 ### Bug Fixes
